@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JLPT Mastery | N5-N1</title>
+    <meta name="description" content="Ứng dụng học từ vựng, ngữ pháp và kanji JLPT N5 đến N1 bằng flashcard, quiz và ôn tập.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E6%97%A5%3C/text%3E%3C/svg%3E">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css?v=20260704-jlpt">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Điều hướng học tập">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">日</span>
+                <div>
+                    <strong>JLPT Mastery</strong>
+                    <span>N5 đến N1</span>
+                </div>
+            </div>
+
+            <nav class="side-nav">
+                <button class="side-link active" id="navStudy" type="button"><span aria-hidden="true">⌂</span>Hôm nay</button>
+                <button class="side-link" id="navDecks" type="button"><span aria-hidden="true">◇</span>Bộ thẻ</button>
+                <button class="side-link" id="navReview" type="button"><span aria-hidden="true">✓</span>Ôn tập</button>
+                <button class="side-link" id="navExam" type="button"><span aria-hidden="true">◎</span>Thi thử</button>
+                <button class="side-link" id="navKanji" type="button"><span aria-hidden="true">字</span>Kanji</button>
+                <button class="side-link" id="navAi" type="button"><span aria-hidden="true">✦</span>AI Tutor</button>
+            </nav>
+
+            <div class="sidebar-card">
+                <span class="mini-label">Mục tiêu</span>
+                <strong>20 mục</strong>
+                <p>Từ vựng, mẫu câu và kanji theo từng cấp JLPT.</p>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">Web học tiếng Nhật cho người Việt</p>
+                    <h1>Lộ trình JLPT từ N5 đến N1</h1>
+                </div>
+                <div class="topbar-actions">
+                    <div class="search-box">
+                        <span class="search-icon" aria-hidden="true">⌕</span>
+                        <input type="text" id="searchInput" placeholder="Tìm kiếm..." autocomplete="off">
+                        <button class="search-clear" id="searchClear" hidden aria-label="Xóa tìm kiếm">&times;</button>
+                    </div>
+                    <span class="stat-badge" id="itemCount">0 mục</span>
+                </div>
+            </header>
+
+            <section class="course-hero">
+                <div class="course-copy">
+                    <span class="course-pill" id="activeLevelLabel">JLPT N5</span>
+                    <h2 id="courseTitle">Flashcard JLPT N5</h2>
+                    <p id="levelHint">Chọn cấp JLPT để bắt đầu ôn.</p>
+                    <div class="progress-track" aria-label="Tiến độ học">
+                        <span id="progressFill"></span>
+                    </div>
+                    <div class="hero-actions">
+                        <button class="primary-action" id="btnFlashcards" type="button"><span aria-hidden="true">▶</span>Học flashcard</button>
+                        <button class="ghost-action" id="btnListView" type="button"><span aria-hidden="true">☰</span>Xem danh sách</button>
+                    </div>
+                </div>
+
+                <div class="preview-stack" aria-hidden="true">
+                    <div class="preview-card back"></div>
+                    <div class="preview-card">
+                        <span>今日のカード</span>
+                        <strong id="previewTerm">日本語</strong>
+                        <p id="previewReading">にほんご</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="summary-row" aria-label="Tổng quan học tập">
+                <div class="summary-card"><span>Hôm nay</span><strong id="dailyGoal">0/20</strong></div>
+                <div class="summary-card"><span>Chuỗi ngày</span><strong id="streakCount">0</strong></div>
+                <div class="summary-card"><span>XP</span><strong id="xpCount">0</strong></div>
+                <div class="summary-card"><span>Đã học</span><strong id="learnedCount">0</strong></div>
+            </section>
+
+            <section class="study-layout">
+                <aside class="course-panel" id="coursePanel">
+                    <div class="panel-section">
+                        <p class="panel-title">Chế độ học</p>
+                        <div class="mode-tabs">
+                            <button class="tab-btn active" id="btnVocab" type="button">Từ vựng</button>
+                            <button class="tab-btn" id="btnGrammar" type="button">Ngữ pháp</button>
+                        </div>
+                    </div>
+
+                    <div class="panel-section">
+                        <p class="panel-title">Lộ trình JLPT</p>
+                        <div class="level-chips" id="levelChips"></div>
+                    </div>
+                </aside>
+
+                <section class="learning-surface">
+                    <div class="surface-header">
+                        <div>
+                            <p class="eyebrow">Phiên học</p>
+                            <h3 id="surfaceTitle">Flashcard</h3>
+                        </div>
+                        <div class="view-toggle" aria-label="Chọn kiểu xem">
+                            <button class="view-btn active" id="cardViewBtn" type="button">Thẻ</button>
+                            <button class="view-btn" id="tableViewBtn" type="button">Bảng</button>
+                        </div>
+                    </div>
+
+                    <p class="result-meta" id="resultMeta" aria-live="polite">Sẵn sàng học.</p>
+
+                    <div class="deck-panel" id="deckPanel">
+                        <article class="study-card" id="studyCard">
+                            <span class="card-count" id="cardCounter">1 / 1</span>
+                            <div class="card-main">
+                                <strong id="cardTerm">日本語</strong>
+                                <span id="cardReading">にほんご</span>
+                            </div>
+                            <div class="card-answer" id="cardAnswer">
+                                <p id="cardMeaning">Tiếng Nhật</p>
+                                <span id="cardExample">Nhấn lật thẻ để kiểm tra nghĩa.</span>
+                            </div>
+                        </article>
+
+                        <div class="deck-actions">
+                            <button class="icon-action" id="prevCard" type="button" aria-label="Thẻ trước">‹</button>
+                            <button class="flip-action" id="flipCard" type="button">Lật thẻ</button>
+                            <button class="icon-action" id="nextCard" type="button" aria-label="Thẻ sau">›</button>
+                        </div>
+
+                        <div class="study-note-panel">
+                            <label class="learned-toggle">
+                                <input id="cardLearned" type="checkbox">
+                                <span>Đã học</span>
+                            </label>
+                            <textarea class="note-input" id="cardNote" rows="2" placeholder="Ghi chú cho mục này..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="review-panel" id="reviewPanel" hidden>
+                        <div class="review-toolbar">
+                            <button class="review-filter active" type="button" data-filter="all">Tất cả</button>
+                            <button class="review-filter" type="button" data-filter="vocab">Từ vựng</button>
+                            <button class="review-filter" type="button" data-filter="grammar">Ngữ pháp</button>
+                        </div>
+                        <div class="review-list" id="reviewList"></div>
+                    </div>
+
+                    <div class="exam-panel" id="examPanel" hidden>
+                        <div class="exam-setup" id="examSetup">
+                            <div>
+                                <span class="review-tag">Thi thử nhanh</span>
+                                <h4 id="examTitle">JLPT N5 Practice Exam</h4>
+                                <p id="examIntro">Bài thi nhanh từ dữ liệu từ vựng và ngữ pháp trong cấp đang chọn.</p>
+                            </div>
+                            <button class="primary-action exam-start" id="startExam" type="button">Bắt đầu</button>
+                        </div>
+                        <div class="exam-body" id="examBody"></div>
+                    </div>
+
+                    <div class="kanji-panel" id="kanjiPanel" hidden>
+                        <div class="kanji-toolbar">
+                            <div>
+                                <span class="review-tag">Kanji</span>
+                                <h4>Onyomi, kunyomi và ví dụ</h4>
+                                <p>Chọn cấp JLPT ở bên trái để xem kanji nên ôn.</p>
+                            </div>
+                        </div>
+                        <div class="kanji-grid" id="kanjiGrid"></div>
+                    </div>
+
+                    <div class="ai-panel" id="aiPanel" hidden>
+                        <div class="ai-toolbar">
+                            <div>
+                                <span class="review-tag">AI Tutor</span>
+                                <h4>Tutor nội bộ theo cấp JLPT</h4>
+                                <p>Tra nghĩa, tạo quiz hoặc xin kế hoạch ôn từ dữ liệu có sẵn.</p>
+                            </div>
+                        </div>
+                        <div class="ai-chat" id="aiMessages" aria-live="polite"></div>
+                        <div class="ai-quick-prompts" id="aiQuickPrompts">
+                            <button type="button" data-prompt="Kế hoạch 10 phút">Kế hoạch 10 phút</button>
+                            <button type="button" data-prompt="Quiz 3 câu">Quiz 3 câu</button>
+                            <button type="button" data-prompt="Giải thích ngữ pháp">Giải thích ngữ pháp</button>
+                        </div>
+                        <form class="ai-form" id="aiForm">
+                            <input id="aiInput" type="text" placeholder="Ví dụ: giải thích てもいい, quiz N4, nghĩa của 勉強..." autocomplete="off">
+                            <button class="primary-action" type="submit">Gửi</button>
+                        </form>
+                    </div>
+
+                    <div class="content-area">
+                        <div class="table-wrapper" id="tableWrapper" hidden>
+                            <table>
+                                <thead id="tableHeader"></thead>
+                                <tbody id="appBody"></tbody>
+                            </table>
+                        </div>
+                        <div class="empty-state" id="emptyState" hidden>
+                            <span class="empty-icon" aria-hidden="true">?</span>
+                            <p>Không tìm thấy kết quả</p>
+                            <span>Thử từ khóa khác hoặc chuyển sang cấp JLPT có dữ liệu.</span>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </main>
+    </div>
+
+    <script type="module" src="./js/app.js?v=20260704-jlpt"></script>
+</body>
+</html>
