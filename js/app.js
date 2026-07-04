@@ -4,6 +4,10 @@ const levels = ['n5', 'n4', 'n3', 'n2', 'n1'];
 const progressStorageKey = 'jlptMasteryProgress.v1';
 const statsStorageKey = 'jlptMasteryStats.v1';
 const dailyGoalTarget = 20;
+const reviewIntervals = {
+    hard: 12 * 60 * 60 * 1000,
+    learned: 36 * 60 * 60 * 1000
+};
 
 let currentMode = 'vocab';
 let currentLevel = 'n5';
@@ -11,6 +15,7 @@ let currentView = 'cards';
 let currentRoute = 'study';
 let currentData = [];
 let currentFiltered = [];
+let activeStudySet = null;
 let currentCardIndex = 0;
 let isCardFlipped = false;
 let progressState = loadJson(progressStorageKey, {});
@@ -31,6 +36,7 @@ const els = {
     btnGrammar: byId('btnGrammar'),
     btnFlashcards: byId('btnFlashcards'),
     btnListView: byId('btnListView'),
+    btnDailyMix: byId('btnDailyMix'),
     cardViewBtn: byId('cardViewBtn'),
     tableViewBtn: byId('tableViewBtn'),
     levelChips: byId('levelChips'),
@@ -40,6 +46,7 @@ const els = {
     dailyGoal: byId('dailyGoal'),
     streakCount: byId('streakCount'),
     xpCount: byId('xpCount'),
+    dueCount: byId('dueCount'),
     learnedCount: byId('learnedCount'),
     resultMeta: byId('resultMeta'),
     activeLevelLabel: byId('activeLevelLabel'),
@@ -59,6 +66,10 @@ const els = {
     prevCard: byId('prevCard'),
     nextCard: byId('nextCard'),
     flipCard: byId('flipCard'),
+    markHard: byId('markHard'),
+    shuffleDeck: byId('shuffleDeck'),
+    speakCard: byId('speakCard'),
+    markKnown: byId('markKnown'),
     cardLearned: byId('cardLearned'),
     cardNote: byId('cardNote'),
     tableWrapper: byId('tableWrapper'),
@@ -95,12 +106,17 @@ els.btnVocab.addEventListener('click', () => switchMode('vocab'));
 els.btnGrammar.addEventListener('click', () => switchMode('grammar'));
 els.btnFlashcards.addEventListener('click', () => setView('cards'));
 els.btnListView.addEventListener('click', () => setView('table'));
+els.btnDailyMix.addEventListener('click', startDailyMix);
 els.cardViewBtn.addEventListener('click', () => setView('cards'));
 els.tableViewBtn.addEventListener('click', () => setView('table'));
 els.prevCard.addEventListener('click', () => moveCard(-1));
 els.nextCard.addEventListener('click', () => moveCard(1));
 els.flipCard.addEventListener('click', flipCurrentCard);
-els.cardLearned.addEventListener('change', () => updateCurrentProgress({ learned: els.cardLearned.checked, reviewedAt: Date.now() }));
+els.markHard.addEventListener('click', () => markCurrentCard('hard'));
+els.shuffleDeck.addEventListener('click', shuffleCurrentDeck);
+els.speakCard.addEventListener('click', speakCurrentCard);
+els.markKnown.addEventListener('click', () => markCurrentCard('known'));
+els.cardLearned.addEventListener('change', () => updateCurrentProgress({ learned: els.cardLearned.checked, reviewedAt: Date.now() }, { countXp: els.cardLearned.checked }));
 els.cardNote.addEventListener('input', () => updateCurrentProgress({ note: els.cardNote.value }));
 els.startExam.addEventListener('click', startExam);
 
@@ -124,6 +140,7 @@ els.searchInput.addEventListener('input', () => {
 els.searchClear.addEventListener('click', () => {
     els.searchInput.value = '';
     els.searchClear.hidden = true;
+    activeStudySet = null;
     filterAndRender();
     els.searchInput.focus();
 });
@@ -131,8 +148,11 @@ els.searchClear.addEventListener('click', () => {
 els.appBody.addEventListener('change', (event) => {
     const checkbox = event.target.closest('[data-learned]');
     if (!checkbox) return;
+    const wasLearned = Boolean(getProgress(checkbox.dataset.key).learned);
     setProgress(checkbox.dataset.key, { learned: checkbox.checked, reviewedAt: Date.now() });
+    if (checkbox.checked && !wasLearned) bumpStats();
     renderStats();
+    renderMeta();
     renderCard();
 });
 
@@ -145,7 +165,14 @@ els.reviewPanel.addEventListener('click', (event) => {
     }
     const action = event.target.closest('[data-review-action]');
     if (!action) return;
-    setProgress(action.dataset.key, { learned: action.dataset.reviewAction === 'reviewed', reviewedAt: Date.now() });
+    const progress = getProgress(action.dataset.key);
+    if (action.dataset.reviewAction === 'hard') {
+        setProgress(action.dataset.key, { learned: true, hard: true, reviewedAt: Date.now(), wrong: (progress.wrong || 0) + 1 });
+    }
+    if (action.dataset.reviewAction === 'reviewed') {
+        setProgress(action.dataset.key, { learned: true, hard: false, reviewedAt: Date.now(), correct: (progress.correct || 0) + 1 });
+        bumpStats(5);
+    }
     renderReviewPage();
     renderStats();
 });
@@ -169,8 +196,21 @@ els.aiForm.addEventListener('submit', (event) => {
     submitAiMessage(els.aiInput.value);
 });
 
+document.addEventListener('keydown', (event) => {
+    if (currentRoute !== 'study' || currentView !== 'cards' || isTyping(event.target)) return;
+    if (event.key === 'ArrowLeft') moveCard(-1);
+    if (event.key === 'ArrowRight') moveCard(1);
+    if (event.key === ' ') {
+        event.preventDefault();
+        flipCurrentCard();
+    }
+    if (event.key.toLowerCase() === 'k') markCurrentCard('known');
+    if (event.key.toLowerCase() === 'h') markCurrentCard('hard');
+});
+
 function switchMode(mode) {
     currentMode = mode;
+    activeStudySet = null;
     els.btnVocab.classList.toggle('active', mode === 'vocab');
     els.btnGrammar.classList.toggle('active', mode === 'grammar');
     showStudyRoute(false);
@@ -181,6 +221,9 @@ function showStudyRoute(updateNav = true) {
     currentRoute = 'study';
     document.body.dataset.route = 'study';
     if (updateNav) setActiveNav('navStudy');
+    if (currentData !== getData(currentMode, currentLevel)) {
+        loadLevel();
+    }
     showOnly();
     els.coursePanel.hidden = false;
     setView(currentView);
@@ -245,6 +288,7 @@ function setView(view) {
 
 function loadLevel() {
     currentData = getData(currentMode, currentLevel);
+    activeStudySet = null;
     currentCardIndex = 0;
     filterAndRender();
     renderLevelChips();
@@ -254,7 +298,9 @@ function loadLevel() {
 
 function filterAndRender() {
     const query = normalize(els.searchInput.value);
-    currentFiltered = currentData.filter((item) => normalize(getSearchText(item)).includes(query));
+    const source = activeStudySet || currentData;
+    currentFiltered = source.filter((item) => normalize(getSearchText(item)).includes(query));
+    currentCardIndex = Math.min(currentCardIndex, Math.max(currentFiltered.length - 1, 0));
     renderTable();
     renderCard();
     renderMeta();
@@ -263,7 +309,7 @@ function filterAndRender() {
 
 function renderLevelChips() {
     els.levelChips.innerHTML = levels.map((level) => {
-        const total = getData(currentMode, level).length;
+        const total = vocabData[level].length + grammarData[level].length + kanjiData[level].length;
         return `
             <button class="level-chip${level === currentLevel ? ' active' : ''}" type="button" data-level="${level}">
                 <strong>${formatLevel(level)}</strong>
@@ -279,7 +325,7 @@ function renderHero() {
     els.activeLevelLabel.textContent = levelName;
     els.courseTitle.textContent = `${currentMode === 'vocab' ? 'Flashcard' : 'Ngữ pháp'} ${levelName}`;
     els.levelHint.textContent = currentMode === 'vocab'
-        ? `Học ${currentData.length} từ vựng cốt lõi cho ${levelName}.`
+        ? `Học ${currentData.length} từ vựng, ${grammarData[currentLevel].length} mẫu ngữ pháp và ${kanjiData[currentLevel].length} kanji.`
         : `Ôn ${currentData.length} mẫu ngữ pháp quan trọng cho ${levelName}.`;
     els.previewTerm.textContent = sample ? getFront(sample) : '日本語';
     els.previewReading.textContent = sample ? getReading(sample) : 'にほんご';
@@ -287,19 +333,28 @@ function renderHero() {
 
 function renderMeta() {
     const learned = currentData.filter((item) => getProgress(getItemKey(item)).learned).length;
+    const due = getDueEntries().filter((entry) => entry.mode === currentMode && entry.level === currentLevel).length;
     const percent = currentData.length ? Math.round((learned / currentData.length) * 100) : 0;
     els.itemCount.textContent = `${currentFiltered.length} ${currentMode === 'vocab' ? 'từ' : 'mẫu'}`;
-    els.resultMeta.textContent = `${formatLevel(currentLevel)} có ${currentData.length} mục. Đã học ${learned}/${currentData.length}.`;
+    els.resultMeta.textContent = `${formatLevel(currentLevel)} có ${currentData.length} mục. Đã học ${learned}/${currentData.length}. Cần ôn ${due}.`;
     els.progressFill.style.width = `${percent}%`;
 }
 
 function renderCard() {
     const item = currentFiltered[currentCardIndex] || currentFiltered[0];
-    if (!item) return;
+    if (!item) {
+        els.cardCounter.textContent = '0 / 0';
+        els.cardTerm.textContent = 'Không có dữ liệu';
+        els.cardReading.textContent = '';
+        els.cardMeaning.textContent = 'Thử đổi từ khóa hoặc cấp JLPT.';
+        els.cardExample.textContent = '';
+        return;
+    }
     currentCardIndex = Math.min(currentCardIndex, currentFiltered.length - 1);
     const key = getItemKey(item);
     const progress = getProgress(key);
     els.studyCard.classList.toggle('is-flipped', isCardFlipped);
+    els.studyCard.classList.toggle('is-hard', Boolean(progress.hard));
     els.cardCounter.textContent = `${currentCardIndex + 1} / ${currentFiltered.length}`;
     els.cardTerm.textContent = getFront(item);
     els.cardReading.textContent = getReading(item);
@@ -307,6 +362,7 @@ function renderCard() {
     els.cardExample.textContent = getExample(item);
     els.cardLearned.checked = Boolean(progress.learned);
     els.cardNote.value = progress.note || '';
+    els.markHard.classList.toggle('active', Boolean(progress.hard));
 }
 
 function renderTable() {
@@ -360,23 +416,85 @@ function flipCurrentCard() {
     els.studyCard.classList.toggle('is-flipped', isCardFlipped);
 }
 
-function updateCurrentProgress(value) {
+function updateCurrentProgress(value, options = {}) {
     const item = currentFiltered[currentCardIndex];
     if (!item) return;
-    setProgress(getItemKey(item), value);
-    if (value.learned) bumpStats();
+    const key = getItemKey(item);
+    const wasLearned = Boolean(getProgress(key).learned);
+    setProgress(key, value);
+    if (options.countXp && value.learned && !wasLearned) bumpStats();
     renderTable();
     renderMeta();
     renderStats();
+    renderCard();
+}
+
+function markCurrentCard(type) {
+    const item = currentFiltered[currentCardIndex];
+    if (!item) return;
+    const key = getItemKey(item);
+    const progress = getProgress(key);
+    if (type === 'hard') {
+        updateCurrentProgress({
+            learned: true,
+            hard: !progress.hard,
+            reviewedAt: Date.now(),
+            wrong: (progress.wrong || 0) + (progress.hard ? 0 : 1)
+        }, { countXp: !progress.learned });
+        return;
+    }
+    updateCurrentProgress({
+        learned: true,
+        hard: false,
+        reviewedAt: Date.now(),
+        correct: (progress.correct || 0) + 1
+    }, { countXp: true });
+    moveCard(1);
+}
+
+function shuffleCurrentDeck() {
+    activeStudySet = shuffle(currentFiltered.length ? currentFiltered : currentData);
+    currentCardIndex = 0;
+    isCardFlipped = false;
+    filterAndRender();
+}
+
+function startDailyMix() {
+    showStudyRoute();
+    setView('cards');
+    const due = getDueEntries()
+        .filter((entry) => entry.level === currentLevel && entry.mode === currentMode)
+        .map((entry) => entry.item);
+    const fresh = currentData.filter((item) => !getProgress(getItemKey(item)).learned);
+    activeStudySet = dedupeItems([...due, ...fresh, ...currentData]).slice(0, dailyGoalTarget);
+    currentCardIndex = 0;
+    isCardFlipped = false;
+    filterAndRender();
+    els.resultMeta.textContent = `Phiên luyện ${activeStudySet.length} mục cho ${formatLevel(currentLevel)}.`;
+}
+
+function speakCurrentCard() {
+    const item = currentFiltered[currentCardIndex];
+    if (!item || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(`${getFront(item)}。${getReading(item)}`);
+    utterance.lang = 'ja-JP';
+    utterance.rate = 0.82;
+    window.speechSynthesis.speak(utterance);
 }
 
 function renderReviewPage() {
-    const items = collectReviewItems().filter((item) => reviewFilter === 'all' || item.mode === reviewFilter);
+    const items = collectReviewItems().filter((item) => {
+        if (reviewFilter === 'all') return true;
+        if (reviewFilter === 'due') return isDue(item.progress);
+        if (reviewFilter === 'hard') return item.progress.hard;
+        return item.mode === reviewFilter;
+    });
     document.querySelectorAll('.review-filter').forEach((button) => button.classList.toggle('active', button.dataset.filter === reviewFilter));
     els.surfaceTitle.textContent = 'Ôn tập';
     els.itemCount.textContent = `${items.length} mục`;
     els.courseTitle.textContent = `${formatLevel(currentLevel)} Review`;
-    els.levelHint.textContent = 'Xem lại những mục bạn đã đánh dấu trong cấp đang chọn.';
+    els.levelHint.textContent = 'Xem lại mục đã học, mục khó và mục đến hạn trong cấp đang chọn.';
     els.progressFill.style.width = items.length ? '100%' : '0%';
     els.reviewList.innerHTML = items.length ? items.map((entry) => `
         <article class="review-item">
@@ -385,14 +503,18 @@ function renderReviewPage() {
                 <h4>${escapeHtml(getFront(entry.item))}</h4>
                 <p>${escapeHtml(getReading(entry.item))}</p>
                 <span>${escapeHtml(getMeaning(entry.item))}</span>
+                <small>${entry.progress.hard ? 'Đang đánh dấu khó' : isDue(entry.progress) ? 'Đến hạn ôn lại' : 'Đã ổn'}</small>
             </div>
-            <button class="reviewed-action" type="button" data-review-action="reviewed" data-key="${escapeHtml(entry.key)}">Đã ôn</button>
+            <div class="review-actions">
+                <button class="soft-action" type="button" data-review-action="hard" data-key="${escapeHtml(entry.key)}">Khó</button>
+                <button class="reviewed-action" type="button" data-review-action="reviewed" data-key="${escapeHtml(entry.key)}">Đã ôn</button>
+            </div>
         </article>
     `).join('') : '<div class="review-empty"><strong>Chưa có mục ôn tập</strong><span>Đánh dấu đã học ở flashcard hoặc bảng để đưa vào đây.</span></div>';
 }
 
 function collectReviewItems() {
-    return levels.flatMap((level) => ['vocab', 'grammar'].flatMap((mode) => {
+    return [currentLevel].flatMap((level) => ['vocab', 'grammar'].flatMap((mode) => {
         return getData(mode, level).map((item) => {
             const key = getItemKey(item, mode, level);
             return { item, key, mode, level, progress: getProgress(key) };
@@ -563,23 +685,45 @@ function setProgress(key, value) {
     saveJson(progressStorageKey, progressState);
 }
 
-function bumpStats() {
+function bumpStats(points = 10) {
     if (statsState.today !== todayKey()) {
         statsState.today = todayKey();
         statsState.dailyCount = 0;
         statsState.streak += 1;
     }
     statsState.dailyCount = Math.min(dailyGoalTarget, statsState.dailyCount + 1);
-    statsState.xp += 10;
+    statsState.xp += points;
     saveJson(statsStorageKey, statsState);
 }
 
 function renderStats() {
     const learnedTotal = Object.values(progressState).filter((item) => item.learned).length;
+    const dueTotal = getDueEntries().length;
     els.dailyGoal.textContent = `${statsState.dailyCount || 0}/${dailyGoalTarget}`;
     els.streakCount.textContent = statsState.streak || 0;
     els.xpCount.textContent = statsState.xp || 0;
+    els.dueCount.textContent = dueTotal;
     els.learnedCount.textContent = learnedTotal;
+}
+
+function getDueEntries() {
+    return levels.flatMap((level) => ['vocab', 'grammar'].flatMap((mode) => {
+        return getData(mode, level).map((item) => {
+            const key = getItemKey(item, mode, level);
+            const progress = getProgress(key);
+            return { item, key, mode, level, progress };
+        }).filter((entry) => entry.progress.learned && isDue(entry.progress));
+    }));
+}
+
+function isDue(progress) {
+    if (!progress.learned || !progress.reviewedAt) return false;
+    const interval = progress.hard ? reviewIntervals.hard : reviewIntervals.learned;
+    return Date.now() - progress.reviewedAt >= interval;
+}
+
+function isTyping(target) {
+    return ['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName);
 }
 
 function getFront(item) {
@@ -625,6 +769,16 @@ function escapeHtml(value) {
 
 function shuffle(items) {
     return [...items].sort(() => Math.random() - 0.5);
+}
+
+function dedupeItems(items) {
+    const seen = new Set();
+    return shuffle(items).filter((item) => {
+        const key = getItemKey(item);
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
 }
 
 function todayKey() {

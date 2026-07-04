@@ -34857,35 +34857,60 @@ export const grammarData = {
         { structure: 'N を Vます', usage: 'Đánh dấu tân ngữ trực tiếp của hành động.', vi: 'Làm gì với cái gì.', example: '水を飲みます。', translation: 'Tôi uống nước.' },
         { structure: 'N へ / に 行きます', usage: 'Chỉ hướng đi hoặc điểm đến.', vi: 'Đi đến đâu.', example: '学校へ行きます。', translation: 'Tôi đi đến trường.' },
         { structure: 'Aい / Aな + N', usage: 'Bổ nghĩa danh từ bằng tính từ.', vi: 'Danh từ có tính chất gì.', example: '静かな部屋です。', translation: 'Đó là căn phòng yên tĩnh.' },
-        { structure: 'Vませんか', usage: 'Rủ hoặc mời ai đó làm gì.', vi: 'Cùng làm gì nhé?', example: '一緒に勉強しませんか。', translation: 'Cùng học nhé?' }
+        { structure: 'Vませんか', usage: 'Rủ hoặc mời ai đó làm gì.', vi: 'Cùng làm gì nhé?', example: '一緒に勉強しませんか。', translation: 'Cùng học nhé?' },
+        { structure: 'N があります / います', usage: 'Nói sự tồn tại của vật hoặc người.', vi: 'Có cái gì, có ai.', example: '机の上に本があります。', translation: 'Có quyển sách trên bàn.' },
+        { structure: 'N は どこですか', usage: 'Hỏi vị trí của người, vật hoặc nơi chốn.', vi: 'Ở đâu?', example: '駅はどこですか。', translation: 'Nhà ga ở đâu?' },
+        { structure: 'Vましょう', usage: 'Đề nghị cùng làm một việc.', vi: 'Hãy cùng làm.', example: '休みましょう。', translation: 'Chúng ta nghỉ thôi.' },
+        { structure: 'Vたいです', usage: 'Nói mong muốn của người nói.', vi: 'Muốn làm gì.', example: '日本へ行きたいです。', translation: 'Tôi muốn đi Nhật.' },
+        { structure: 'N の N', usage: 'Nối danh từ để chỉ sở hữu, thuộc tính hoặc loại.', vi: 'Của, thuộc về.', example: '私の本です。', translation: 'Đó là sách của tôi.' }
     ],
     n4: [
         { structure: 'Vてもいいです', usage: 'Xin phép hoặc nói điều gì được phép.', vi: 'Có thể làm gì.', example: 'ここで写真を撮ってもいいです。', translation: 'Chụp ảnh ở đây cũng được.' },
         { structure: 'Vてはいけません', usage: 'Nói điều bị cấm.', vi: 'Không được làm gì.', example: 'ここで食べてはいけません。', translation: 'Không được ăn ở đây.' },
         { structure: 'Vたことがあります', usage: 'Diễn tả kinh nghiệm từng làm.', vi: 'Đã từng làm gì.', example: '日本へ行ったことがあります。', translation: 'Tôi từng đi Nhật.' },
         { structure: 'Vながら', usage: 'Hai hành động xảy ra cùng lúc.', vi: 'Vừa làm A vừa làm B.', example: '音楽を聞きながら勉強します。', translation: 'Tôi vừa nghe nhạc vừa học.' },
-        { structure: 'そうです', usage: 'Dựa trên vẻ ngoài để phỏng đoán.', vi: 'Có vẻ, trông như.', example: 'この料理はおいしそうです。', translation: 'Món này trông ngon.' }
+        { structure: 'そうです', usage: 'Dựa trên vẻ ngoài để phỏng đoán.', vi: 'Có vẻ, trông như.', example: 'この料理はおいしそうです。', translation: 'Món này trông ngon.' },
+        { structure: 'Vてしまいました', usage: 'Nói việc đã hoàn tất hoặc lỡ xảy ra.', vi: 'Đã làm xong, lỡ làm.', example: '宿題を忘れてしまいました。', translation: 'Tôi lỡ quên bài tập.' },
+        { structure: 'Vようと思います', usage: 'Nói dự định hoặc ý định.', vi: 'Định làm gì.', example: '週末に復習しようと思います。', translation: 'Tôi định ôn vào cuối tuần.' },
+        { structure: 'N なら', usage: 'Nêu chủ đề hoặc điều kiện giả định.', vi: 'Nếu là, còn về.', example: '日本語なら少し話せます。', translation: 'Nếu là tiếng Nhật thì tôi nói được một chút.' },
+        { structure: 'Vやすい / Vにくい', usage: 'Nói việc dễ hoặc khó làm.', vi: 'Dễ, khó làm.', example: 'この漢字は覚えにくいです。', translation: 'Chữ kanji này khó nhớ.' },
+        { structure: 'Aく / Nに なります', usage: 'Diễn tả sự thay đổi trạng thái.', vi: 'Trở nên.', example: '日本語が上手になりました。', translation: 'Tiếng Nhật của tôi đã khá hơn.' }
     ],
     n3: [
         { structure: 'Vようにしています', usage: 'Nói thói quen/cố gắng duy trì.', vi: 'Cố gắng làm gì đều đặn.', example: '毎日復習するようにしています。', translation: 'Tôi cố gắng ôn mỗi ngày.' },
         { structure: 'Vばかりです', usage: 'Diễn tả chỉ toàn làm một việc.', vi: 'Toàn là, chỉ mãi.', example: '最近忙しくて働いてばかりです。', translation: 'Gần đây bận nên toàn làm việc.' },
         { structure: 'N によって', usage: 'Tùy theo hoặc bởi.', vi: 'Tùy vào, bởi.', example: '国によって習慣が違います。', translation: 'Tập quán khác nhau tùy quốc gia.' },
         { structure: 'Vところです', usage: 'Ngay trước, đang, hoặc vừa mới làm.', vi: 'Đúng lúc đang ở giai đoạn hành động.', example: '今から出かけるところです。', translation: 'Tôi sắp ra ngoài.' },
-        { structure: 'N らしい', usage: 'Có vẻ giống đặc trưng của.', vi: 'Đúng kiểu, nghe nói.', example: '今日は春らしい天気です。', translation: 'Hôm nay thời tiết đúng kiểu mùa xuân.' }
+        { structure: 'N らしい', usage: 'Có vẻ giống đặc trưng của.', vi: 'Đúng kiểu, nghe nói.', example: '今日は春らしい天気です。', translation: 'Hôm nay thời tiết đúng kiểu mùa xuân.' },
+        { structure: 'Vことにしています', usage: 'Nói quyết định hoặc quy tắc cá nhân.', vi: 'Quyết định làm.', example: '毎朝漢字を書くことにしています。', translation: 'Tôi quyết định mỗi sáng viết kanji.' },
+        { structure: 'N について', usage: 'Nói chủ đề được bàn đến.', vi: 'Về, liên quan đến.', example: '試験について先生に聞きました。', translation: 'Tôi đã hỏi giáo viên về kỳ thi.' },
+        { structure: 'Vたばかりです', usage: 'Nói việc vừa mới xảy ra.', vi: 'Vừa mới.', example: '昼ご飯を食べたばかりです。', translation: 'Tôi vừa mới ăn trưa.' },
+        { structure: 'Vことができます', usage: 'Nói khả năng hoặc việc có thể làm.', vi: 'Có thể làm.', example: '新聞を読むことができます。', translation: 'Tôi có thể đọc báo.' },
+        { structure: 'Aそうに / Aそうな', usage: 'Miêu tả dáng vẻ dựa trên quan sát.', vi: 'Có vẻ.', example: '彼は眠そうです。', translation: 'Anh ấy có vẻ buồn ngủ.' }
     ],
     n2: [
         { structure: 'Vざるを得ない', usage: 'Không còn lựa chọn khác ngoài làm.', vi: 'Đành phải làm.', example: '予定を変更せざるを得ません。', translation: 'Đành phải đổi kế hoạch.' },
         { structure: 'N に伴って', usage: 'Một thay đổi kéo theo thay đổi khác.', vi: 'Cùng với, đi kèm với.', example: '人口増加に伴って問題も増えます。', translation: 'Dân số tăng kéo theo vấn đề tăng.' },
         { structure: 'Vかねない', usage: 'Có nguy cơ xảy ra kết quả xấu.', vi: 'Có thể sẽ.', example: 'このままでは失敗しかねません。', translation: 'Cứ thế này có thể thất bại.' },
         { structure: 'N を問わず', usage: 'Không phân biệt điều kiện.', vi: 'Bất kể.', example: '年齢を問わず参加できます。', translation: 'Bất kể tuổi tác đều có thể tham gia.' },
-        { structure: 'V次第', usage: 'Ngay sau khi làm xong.', vi: 'Ngay khi.', example: '確認し次第連絡します。', translation: 'Xác nhận xong tôi sẽ liên lạc.' }
+        { structure: 'V次第', usage: 'Ngay sau khi làm xong.', vi: 'Ngay khi.', example: '確認し次第連絡します。', translation: 'Xác nhận xong tôi sẽ liên lạc.' },
+        { structure: 'N に限らず', usage: 'Không chỉ giới hạn ở một đối tượng.', vi: 'Không chỉ.', example: '若者に限らず人気があります。', translation: 'Không chỉ giới trẻ mà cũng được yêu thích.' },
+        { structure: 'V上で', usage: 'Sau khi làm hoặc trong phạm vi điều kiện.', vi: 'Sau khi, khi.', example: '内容を確認した上で署名します。', translation: 'Sau khi xác nhận nội dung tôi sẽ ký.' },
+        { structure: 'N をめぐって', usage: 'Nói tranh luận hoặc vấn đề xoay quanh chủ đề.', vi: 'Xoay quanh.', example: '方針をめぐって議論が続いています。', translation: 'Tranh luận quanh chính sách vẫn tiếp tục.' },
+        { structure: 'Vものの', usage: 'Nói tương phản giữa sự thật và kết quả.', vi: 'Mặc dù.', example: '申し込んだものの返事がありません。', translation: 'Dù đã đăng ký nhưng chưa có phản hồi.' },
+        { structure: 'N に応じて', usage: 'Thay đổi phù hợp với điều kiện.', vi: 'Tùy theo, ứng với.', example: 'レベルに応じて問題を選びます。', translation: 'Chọn câu hỏi tùy theo trình độ.' }
     ],
     n1: [
         { structure: 'Vないではおかない', usage: 'Chắc chắn sẽ gây ra hoặc làm.', vi: 'Không thể không.', example: 'この映画は人を感動させないではおかない。', translation: 'Bộ phim này chắc chắn làm người ta cảm động.' },
         { structure: 'N に即して', usage: 'Dựa sát theo thực tế/quy định.', vi: 'Theo đúng, phù hợp với.', example: '現実に即して考えます。', translation: 'Suy nghĩ dựa trên thực tế.' },
         { structure: 'Vんがために', usage: 'Vì mục đích mạnh mẽ muốn làm.', vi: 'Để mà.', example: '合格せんがために努力します。', translation: 'Nỗ lực để đỗ.' },
         { structure: 'N たりとも', usage: 'Ngay cả một chút cũng không.', vi: 'Dù chỉ.', example: '一秒たりとも無駄にできません。', translation: 'Không thể lãng phí dù chỉ một giây.' },
-        { structure: 'N を皮切りに', usage: 'Lấy một việc làm điểm khởi đầu.', vi: 'Bắt đầu bằng.', example: '東京を皮切りに全国で開催されます。', translation: 'Bắt đầu từ Tokyo rồi tổ chức toàn quốc.' }
+        { structure: 'N を皮切りに', usage: 'Lấy một việc làm điểm khởi đầu.', vi: 'Bắt đầu bằng.', example: '東京を皮切りに全国で開催されます。', translation: 'Bắt đầu từ Tokyo rồi tổ chức toàn quốc.' },
+        { structure: 'N いかんで', usage: 'Kết quả thay đổi tùy theo điều kiện.', vi: 'Tùy vào.', example: '結果いかんで方針を変えます。', translation: 'Tùy kết quả mà đổi phương hướng.' },
+        { structure: 'Vべく', usage: 'Diễn tả mục đích trang trọng.', vi: 'Để.', example: '問題を解決すべく会議を開きます。', translation: 'Mở cuộc họp để giải quyết vấn đề.' },
+        { structure: 'N と相まって', usage: 'Hai yếu tố kết hợp tạo kết quả.', vi: 'Kết hợp với.', example: '努力と経験が相まって成功しました。', translation: 'Nỗ lực kết hợp kinh nghiệm nên đã thành công.' },
+        { structure: 'Vまじき', usage: 'Nói điều không nên có ở vị trí/tư cách nào đó.', vi: 'Không nên, không xứng.', example: '専門家にあるまじき発言です。', translation: 'Đó là phát ngôn không nên có ở chuyên gia.' },
+        { structure: 'N をもって', usage: 'Dùng mốc thời gian hoặc phương tiện trang trọng.', vi: 'Bằng, kể từ.', example: '本日をもって終了します。', translation: 'Kết thúc kể từ hôm nay.' }
     ]
 };
 
@@ -34896,28 +34921,60 @@ export const kanjiData = {
         { kanji: '学', onyomi: 'ガク', kunyomi: 'まなぶ', vi: 'học', words: '学生, 学校' },
         { kanji: '先', onyomi: 'セン', kunyomi: 'さき', vi: 'trước', words: '先生, 先月' },
         { kanji: '行', onyomi: 'コウ', kunyomi: 'いく', vi: 'đi', words: '行く, 旅行' },
-        { kanji: '見', onyomi: 'ケン', kunyomi: 'みる', vi: 'nhìn', words: '見る, 意見' }
+        { kanji: '見', onyomi: 'ケン', kunyomi: 'みる', vi: 'nhìn', words: '見る, 意見' },
+        { kanji: '本', onyomi: 'ホン', kunyomi: 'もと', vi: 'sách, gốc', words: '本, 日本' },
+        { kanji: '月', onyomi: 'ゲツ, ガツ', kunyomi: 'つき', vi: 'tháng, mặt trăng', words: '月曜日, 今月' },
+        { kanji: '火', onyomi: 'カ', kunyomi: 'ひ', vi: 'lửa', words: '火曜日, 火山' },
+        { kanji: '水', onyomi: 'スイ', kunyomi: 'みず', vi: 'nước', words: '水曜日, 水' },
+        { kanji: '木', onyomi: 'モク, ボク', kunyomi: 'き', vi: 'cây, gỗ', words: '木曜日, 木' },
+        { kanji: '金', onyomi: 'キン', kunyomi: 'かね', vi: 'vàng, tiền', words: '金曜日, お金' },
+        { kanji: '食', onyomi: 'ショク', kunyomi: 'たべる', vi: 'ăn', words: '食べる, 食堂' },
+        { kanji: '飲', onyomi: 'イン', kunyomi: 'のむ', vi: 'uống', words: '飲む, 飲み物' }
     ],
     n4: [
         { kanji: '勉', onyomi: 'ベン', kunyomi: '', vi: 'cố gắng', words: '勉強' },
         { kanji: '強', onyomi: 'キョウ', kunyomi: 'つよい', vi: 'mạnh', words: '強い, 勉強' },
         { kanji: '便', onyomi: 'ベン, ビン', kunyomi: 'たより', vi: 'tiện, thư', words: '便利, 郵便' },
         { kanji: '必', onyomi: 'ヒツ', kunyomi: 'かならず', vi: 'nhất định', words: '必要, 必ず' },
-        { kanji: '近', onyomi: 'キン', kunyomi: 'ちかい', vi: 'gần', words: '近い, 最近' }
+        { kanji: '近', onyomi: 'キン', kunyomi: 'ちかい', vi: 'gần', words: '近い, 最近' },
+        { kanji: '遠', onyomi: 'エン', kunyomi: 'とおい', vi: 'xa', words: '遠い, 遠足' },
+        { kanji: '動', onyomi: 'ドウ', kunyomi: 'うごく', vi: 'chuyển động', words: '動く, 自動車' },
+        { kanji: '働', onyomi: 'ドウ', kunyomi: 'はたらく', vi: 'làm việc', words: '働く, 労働' },
+        { kanji: '楽', onyomi: 'ガク, ラク', kunyomi: 'たのしい', vi: 'vui, nhạc', words: '音楽, 楽しい' },
+        { kanji: '習', onyomi: 'シュウ', kunyomi: 'ならう', vi: 'học, luyện', words: '習う, 練習' },
+        { kanji: '病', onyomi: 'ビョウ', kunyomi: 'やむ', vi: 'bệnh', words: '病院, 病気' },
+        { kanji: '院', onyomi: 'イン', kunyomi: '', vi: 'viện', words: '病院, 大学院' },
+        { kanji: '旅', onyomi: 'リョ', kunyomi: 'たび', vi: 'du lịch', words: '旅行, 旅' }
     ],
     n3: [
         { kanji: '経', onyomi: 'ケイ', kunyomi: 'へる', vi: 'trải qua', words: '経験, 経済' },
         { kanji: '験', onyomi: 'ケン', kunyomi: '', vi: 'kiểm nghiệm', words: '経験, 試験' },
         { kanji: '準', onyomi: 'ジュン', kunyomi: '', vi: 'chuẩn', words: '準備, 基準' },
         { kanji: '備', onyomi: 'ビ', kunyomi: 'そなえる', vi: 'chuẩn bị', words: '準備, 設備' },
-        { kanji: '相', onyomi: 'ソウ', kunyomi: 'あい', vi: 'tương hỗ', words: '相談, 相手' }
+        { kanji: '相', onyomi: 'ソウ', kunyomi: 'あい', vi: 'tương hỗ', words: '相談, 相手' },
+        { kanji: '談', onyomi: 'ダン', kunyomi: '', vi: 'trao đổi', words: '相談, 面談' },
+        { kanji: '調', onyomi: 'チョウ', kunyomi: 'しらべる', vi: 'điều tra, nhịp', words: '調べる, 調子' },
+        { kanji: '査', onyomi: 'サ', kunyomi: '', vi: 'kiểm tra', words: '調査, 検査' },
+        { kanji: '感', onyomi: 'カン', kunyomi: '', vi: 'cảm giác', words: '感動, 感じる' },
+        { kanji: '情', onyomi: 'ジョウ', kunyomi: 'なさけ', vi: 'tình cảm, thông tin', words: '感情, 情報' },
+        { kanji: '報', onyomi: 'ホウ', kunyomi: 'むくいる', vi: 'báo tin', words: '情報, 報告' },
+        { kanji: '告', onyomi: 'コク', kunyomi: 'つげる', vi: 'báo, nói', words: '広告, 報告' },
+        { kanji: '治', onyomi: 'ジ, チ', kunyomi: 'なおる', vi: 'chữa, cai trị', words: '政治, 治る' }
     ],
     n2: [
         { kanji: '影', onyomi: 'エイ', kunyomi: 'かげ', vi: 'bóng, ảnh', words: '影響, 撮影' },
         { kanji: '響', onyomi: 'キョウ', kunyomi: 'ひびく', vi: 'vang, ảnh hưởng', words: '影響' },
         { kanji: '改', onyomi: 'カイ', kunyomi: 'あらためる', vi: 'sửa đổi', words: '改善, 改札' },
         { kanji: '善', onyomi: 'ゼン', kunyomi: 'よい', vi: 'tốt', words: '改善, 善悪' },
-        { kanji: '判', onyomi: 'ハン', kunyomi: '', vi: 'phán xét', words: '判断, 評判' }
+        { kanji: '判', onyomi: 'ハン', kunyomi: '', vi: 'phán xét', words: '判断, 評判' },
+        { kanji: '断', onyomi: 'ダン', kunyomi: 'たつ, ことわる', vi: 'cắt, quyết định', words: '判断, 断る' },
+        { kanji: '責', onyomi: 'セキ', kunyomi: 'せめる', vi: 'trách nhiệm', words: '責任, 責める' },
+        { kanji: '任', onyomi: 'ニン', kunyomi: 'まかせる', vi: 'nhiệm vụ, giao phó', words: '責任, 任せる' },
+        { kanji: '程', onyomi: 'テイ', kunyomi: 'ほど', vi: 'mức độ, trình tự', words: '程度, 日程' },
+        { kanji: '度', onyomi: 'ド, ト', kunyomi: 'たび', vi: 'lần, độ', words: '程度, 今度' },
+        { kanji: '際', onyomi: 'サイ', kunyomi: 'きわ', vi: 'dịp, ranh giới', words: '実際, 国際' },
+        { kanji: '識', onyomi: 'シキ', kunyomi: '', vi: 'nhận thức', words: '知識, 意識' },
+        { kanji: '職', onyomi: 'ショク', kunyomi: '', vi: 'nghề', words: '職業, 就職' }
     ],
     n1: [
         { kanji: '曖', onyomi: 'アイ', kunyomi: '', vi: 'mờ', words: '曖昧' },
@@ -34925,6 +34982,14 @@ export const kanjiData = {
         { kanji: '圧', onyomi: 'アツ', kunyomi: '', vi: 'áp lực', words: '圧倒, 圧力' },
         { kanji: '緩', onyomi: 'カン', kunyomi: 'ゆるい', vi: 'lỏng, dịu', words: '緩和, 緩い' },
         { kanji: '矛', onyomi: 'ム', kunyomi: 'ほこ', vi: 'mâu', words: '矛盾' },
-        { kanji: '盾', onyomi: 'ジュン', kunyomi: 'たて', vi: 'thuẫn, khiên', words: '矛盾' }
+        { kanji: '盾', onyomi: 'ジュン', kunyomi: 'たて', vi: 'thuẫn, khiên', words: '矛盾' },
+        { kanji: '概', onyomi: 'ガイ', kunyomi: 'おおむね', vi: 'khái quát', words: '概念, 概要' },
+        { kanji: '念', onyomi: 'ネン', kunyomi: '', vi: 'ý nghĩ, niệm', words: '概念, 記念' },
+        { kanji: '躍', onyomi: 'ヤク', kunyomi: 'おどる', vi: 'nhảy, hoạt động', words: '活躍, 飛躍' },
+        { kanji: '遂', onyomi: 'スイ', kunyomi: 'とげる', vi: 'hoàn thành', words: '遂行, 成し遂げる' },
+        { kanji: '慮', onyomi: 'リョ', kunyomi: '', vi: 'suy xét', words: '配慮, 遠慮' },
+        { kanji: '衡', onyomi: 'コウ', kunyomi: '', vi: 'cân bằng', words: '均衡, 平衡' },
+        { kanji: '懸', onyomi: 'ケン', kunyomi: 'かける', vi: 'treo, lo lắng', words: '懸念, 一生懸命' },
+        { kanji: '顕', onyomi: 'ケン', kunyomi: 'あらわれる', vi: 'hiện rõ', words: '顕著, 顕在' }
     ]
 };

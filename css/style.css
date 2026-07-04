@@ -315,7 +315,9 @@ button:disabled {
 .primary-action,
 .ghost-action,
 .flip-action,
-.ghost-light-action {
+.ghost-light-action,
+.soft-action,
+.solid-action {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
@@ -335,6 +337,26 @@ button:disabled {
 .ghost-action {
     border: 1px solid rgba(255, 255, 255, 0.5);
     background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+
+.soft-action,
+.solid-action {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+}
+
+.soft-action:hover,
+.soft-action.active {
+    border-color: #ffc6d3;
+    background: var(--red-soft);
+    color: var(--red-dark);
+}
+
+.solid-action {
+    border-color: #0f9f8f;
+    background: var(--teal);
     color: #fff;
 }
 
@@ -382,7 +404,7 @@ button:disabled {
 
 .summary-row {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 12px;
     margin: 18px 0;
 }
@@ -613,6 +635,12 @@ body:not([data-route="study"]) .view-toggle {
     transform: translateY(0);
 }
 
+.study-card.is-hard {
+    background:
+        radial-gradient(circle at 16% 18%, rgba(255, 255, 255, 0.16), transparent 28%),
+        linear-gradient(145deg, #231819 0%, #3d2727 54%, #71352b 100%);
+}
+
 .card-answer p {
     font-size: 1.15rem;
     font-weight: 800;
@@ -629,6 +657,13 @@ body:not([data-route="study"]) .view-toggle {
     grid-template-columns: 52px minmax(160px, 220px) 52px;
     justify-content: center;
     gap: 10px;
+}
+
+.mastery-actions {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 132px));
+    justify-content: center;
+    gap: 8px;
 }
 
 .icon-action,
@@ -814,6 +849,20 @@ td small {
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 14px;
     align-items: center;
+}
+
+.review-item small {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-weight: 800;
+}
+
+.review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
 }
 
 .review-tag {
@@ -1027,8 +1076,17 @@ td small {
     .kanji-grid,
     .study-note-panel,
     .review-item,
-    .exam-setup {
+    .exam-setup,
+    .mastery-actions {
         grid-template-columns: 1fr;
+    }
+
+    .review-actions {
+        justify-content: stretch;
+    }
+
+    .review-actions > button {
+        flex: 1 1 140px;
     }
 
     .table-wrapper {

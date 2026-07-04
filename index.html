@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>JLPT Mastery | N5-N1</title>
     <meta name="description" content="Ứng dụng học từ vựng, ngữ pháp và kanji JLPT N5 đến N1 bằng flashcard, quiz và ôn tập.">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E6%97%A5%3C/text%3E%3C/svg%3E">
@@ -63,6 +65,7 @@
                     <div class="hero-actions">
                         <button class="primary-action" id="btnFlashcards" type="button"><span aria-hidden="true">▶</span>Học flashcard</button>
                         <button class="ghost-action" id="btnListView" type="button"><span aria-hidden="true">☰</span>Xem danh sách</button>
+                        <button class="ghost-action" id="btnDailyMix" type="button"><span aria-hidden="true">↻</span>Luyện 20 mục</button>
                     </div>
                 </div>
 
@@ -80,6 +83,7 @@
                 <div class="summary-card"><span>Hôm nay</span><strong id="dailyGoal">0/20</strong></div>
                 <div class="summary-card"><span>Chuỗi ngày</span><strong id="streakCount">0</strong></div>
                 <div class="summary-card"><span>XP</span><strong id="xpCount">0</strong></div>
+                <div class="summary-card"><span>Cần ôn</span><strong id="dueCount">0</strong></div>
                 <div class="summary-card"><span>Đã học</span><strong id="learnedCount">0</strong></div>
             </section>
 
@@ -132,6 +136,13 @@
                             <button class="icon-action" id="nextCard" type="button" aria-label="Thẻ sau">›</button>
                         </div>
 
+                        <div class="mastery-actions" aria-label="Đánh giá thẻ">
+                            <button class="soft-action" id="markHard" type="button">Khó</button>
+                            <button class="soft-action" id="shuffleDeck" type="button">Ngẫu nhiên</button>
+                            <button class="soft-action" id="speakCard" type="button">Nghe</button>
+                            <button class="solid-action" id="markKnown" type="button">Biết rồi</button>
+                        </div>
+
                         <div class="study-note-panel">
                             <label class="learned-toggle">
                                 <input id="cardLearned" type="checkbox">
@@ -144,6 +155,8 @@
                     <div class="review-panel" id="reviewPanel" hidden>
                         <div class="review-toolbar">
                             <button class="review-filter active" type="button" data-filter="all">Tất cả</button>
+                            <button class="review-filter" type="button" data-filter="due">Cần ôn</button>
+                            <button class="review-filter" type="button" data-filter="hard">Khó</button>
                             <button class="review-filter" type="button" data-filter="vocab">Từ vựng</button>
                             <button class="review-filter" type="button" data-filter="grammar">Ngữ pháp</button>
                         </div>
